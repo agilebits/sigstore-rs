@@ -35,9 +35,7 @@ async fn create_signer() -> SigStoreSigner {
 // function to fetch data and generate the hash of it to be signed and upload to the transparency log
 async fn get_file_sha256sum(url: String) -> Result<(Vec<u8>, String), reqwest::Error> {
     let body = reqwest::get(&url).await?.bytes().await?;
-    let mut digester = Sha256::new();
-    digester.update(body.clone());
-    let digest = format!("{:x}", digester.finalize());
+    let digest = hex::encode(Sha256::digest(&body));
     Ok((body.to_vec(), digest))
 }
 
