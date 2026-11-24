@@ -202,7 +202,7 @@ impl TryFrom<Bundle> for CheckedBundle {
         // https://github.com/sigstore/sigstore-python/pull/634#discussion_r1182769140
         let check_01_bundle = || -> Result<(), BundleProfileErrorKind> {
             if inclusion_promise.is_none() {
-                return Err(Bundle01ProfileErrorKind::InclusionPromiseMissing)?;
+                Err(Bundle01ProfileErrorKind::InclusionPromiseMissing)?;
             }
 
             if matches!(
@@ -220,7 +220,7 @@ impl TryFrom<Bundle> for CheckedBundle {
         let check_02_bundle = || -> Result<(), BundleProfileErrorKind> {
             if inclusion_proof.is_none() {
                 error!("bundle must contain inclusion proof");
-                return Err(Bundle02ProfileErrorKind::InclusionProofMissing)?;
+                Err(Bundle02ProfileErrorKind::InclusionProofMissing)?;
             }
 
             if matches!(
@@ -231,7 +231,7 @@ impl TryFrom<Bundle> for CheckedBundle {
                 })
             ) {
                 error!("bundle must contain checkpoint");
-                return Err(Bundle02ProfileErrorKind::CheckpointMissing)?;
+                Err(Bundle02ProfileErrorKind::CheckpointMissing)?;
             }
 
             Ok(())
@@ -239,7 +239,7 @@ impl TryFrom<Bundle> for CheckedBundle {
         match BundleVersion::from_str(&input.media_type) {
             Ok(BundleVersion::Bundle0_1) => check_01_bundle()?,
             Ok(BundleVersion::Bundle0_2) => check_02_bundle()?,
-            Err(_) => return Err(BundleProfileErrorKind::Unknown(input.media_type))?,
+            Err(_) => Err(BundleProfileErrorKind::Unknown(input.media_type))?,
         }
 
         Ok(Self {
