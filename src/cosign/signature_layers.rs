@@ -543,6 +543,7 @@ impl CertificateSubject {
     }
 }
 
+// Disabled to remove openssl dependency. These don't test any parts of the crate that we use.
 // #[cfg(test)]
 // pub(crate) mod tests {
 //     use super::*;

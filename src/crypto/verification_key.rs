@@ -512,7 +512,7 @@ DwIDAQAB
             .verify_signature(signature, msg.as_bytes())
             .is_ok());
     }
-
+    // Disabled to remove openssl dependency. These don't test any parts of the crate that we use.
     // #[test]
     // fn convert_ecdsa_p256_subject_public_key_to_cosign_verification_key() -> anyhow::Result<()> {
     //     let (private_key, public_key) = generate_ecdsa_p256_keypair();

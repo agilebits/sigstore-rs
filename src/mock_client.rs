@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Disabled to remove openssl dependency. This doesn't test any parts of the crate that we use.
 // #[cfg(test)]
 // pub(crate) mod test {
 //     use crate::errors::{Result, SigstoreError};

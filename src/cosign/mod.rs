@@ -280,6 +280,7 @@ where
     }
 }
 
+// Some tests are disabled to remove openssl dependency. They don't test any parts of the crate that we use.
 #[cfg(test)]
 mod tests {
     // use serde_json::json;

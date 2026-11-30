@@ -189,6 +189,7 @@ use self::signing_key::{
 
 pub mod signing_key;
 
+// Disabled to remove openssl dependency. These don't test any parts of the crate that we use.
 // #[cfg(test)]
 // pub(crate) mod tests {
 //     use chrono::{DateTime, TimeDelta, Utc};

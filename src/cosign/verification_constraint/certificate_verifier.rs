@@ -142,6 +142,7 @@ mod tests {
     use serde_json::json;
     use x509_cert::time::{Time, Validity};
 
+    // Disabled to remove openssl dependency. This doesn't test any parts of the crate that we use.
     // #[test]
     // fn verify_certificate_() -> anyhow::Result<()> {
     //     // use the correct CA chain
