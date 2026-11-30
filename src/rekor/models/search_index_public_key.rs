@@ -31,7 +31,9 @@ impl SearchIndexPublicKey {
 }
 
 ///  The supported pluggable types to sign and upload data
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize,
+)]
 pub enum Format {
     #[serde(rename = "pgp")]
     #[default]

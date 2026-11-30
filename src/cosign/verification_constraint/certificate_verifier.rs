@@ -1,7 +1,7 @@
 use chrono::{DateTime, Utc};
 use pkcs8::der::Decode;
-use tracing::warn;
 use rustls_pki_types::CertificateDer;
+use tracing::warn;
 use x509_cert::Certificate;
 
 use super::VerificationConstraint;
