@@ -244,6 +244,7 @@ mod tests {
     use std::time::SystemTime;
     // use tempfile::TempDir;
 
+    // Disabled to remove openssl dependency. This doesn't test any parts of the crate that we use.
     // fn verify(root: &SigstoreTrustRoot, cache_dir: Option<&Path>) {
     //     if let Some(cache_dir) = cache_dir {
     //         assert!(

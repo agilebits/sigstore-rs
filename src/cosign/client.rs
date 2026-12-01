@@ -169,6 +169,7 @@ impl Client {
     }
 }
 
+// Disabled to remove openssl dependency. This doesn't test any parts of the crate that we use.
 // #[cfg(feature = "mock-client")]
 // #[cfg(test)]
 // mod tests {

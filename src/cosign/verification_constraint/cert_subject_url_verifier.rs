@@ -67,6 +67,7 @@ impl VerificationConstraint for CertSubjectUrlVerifier {
     }
 }
 
+// Disabled to remove openssl dependency. These don't test any parts of the crate that we use.
 // #[cfg(test)]
 // mod tests {
 //     use super::*;
